@@ -34,6 +34,7 @@ interface Props {
   initialPromoStatus: PromoStatus;
   whatsappCs: string;
   hasDemoVideo: boolean;
+  serverNowMs: number;
 }
 
 export function LandingPageClient({
@@ -41,6 +42,7 @@ export function LandingPageClient({
   initialPromoStatus,
   whatsappCs,
   hasDemoVideo,
+  serverNowMs,
 }: Props) {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalPlan, setModalPlan] = useState<PlanId>("annual");
@@ -405,7 +407,10 @@ export function LandingPageClient({
           <strong className="text-[#13221b]">Rp299.000/tahun</strong>.
         </p>
 
-        <PromoScarcityBlock initialStatus={initialPromoStatus} />
+        <PromoScarcityBlock
+          initialStatus={initialPromoStatus}
+          initialNowMs={serverNowMs}
+        />
 
         {/* Titik CTA 3 (Akhir Penawaran) */}
         <div className="mt-6">
@@ -467,7 +472,7 @@ export function LandingPageClient({
       </section>
 
       <footer className="mt-12 border-t border-[#d7e2dc] pt-6 text-center text-xs text-[#475a51]">
-        BantuKos &copy; {new Date().getFullYear()}
+        BantuKos &copy; {new Date(serverNowMs).getFullYear()}
       </footer>
 
       <CheckoutModal

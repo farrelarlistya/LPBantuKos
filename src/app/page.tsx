@@ -18,6 +18,7 @@ export default async function HomePage({ searchParams }: PageProps) {
   const hasDemoVideo = fs.existsSync(
     path.join(process.cwd(), "public", "video", "bantukos-demo.mp4")
   );
+  const serverNowMs = Date.now();
 
   return (
     <LandingPageClient
@@ -25,6 +26,7 @@ export default async function HomePage({ searchParams }: PageProps) {
       initialPromoStatus={initialPromoStatus}
       whatsappCs={whatsappCs}
       hasDemoVideo={hasDemoVideo}
+      serverNowMs={serverNowMs}
     />
   );
 }

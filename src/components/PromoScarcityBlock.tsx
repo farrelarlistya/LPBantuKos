@@ -5,6 +5,7 @@ import type { PromoStatus } from "@/lib/promo-store";
 
 interface Props {
   initialStatus: PromoStatus;
+  initialNowMs: number;
 }
 
 function formatCountdown(targetIso: string, nowMs: number): {
@@ -26,11 +27,12 @@ function formatCountdown(targetIso: string, nowMs: number): {
   return { days, hours, minutes, seconds, expired: false };
 }
 
-export function PromoScarcityBlock({ initialStatus }: Props) {
+export function PromoScarcityBlock({ initialStatus, initialNowMs }: Props) {
   const [status, setStatus] = useState<PromoStatus>(initialStatus);
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [nowMs, setNowMs] = useState<number>(initialNowMs);
 
   useEffect(() => {
+    setNowMs(Date.now());
     const timer = window.setInterval(() => {
       setNowMs(Date.now());
     }, 1000);
