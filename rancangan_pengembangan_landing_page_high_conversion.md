@@ -148,8 +148,8 @@ Bangun versi pertama aplikasi kos di proyek yang sama (atau terhubung ke databas
 ### Langkah 5.3: Validasi Tahap 2: Meta Ads 7 Hari & Split-Test Headline
 1. Alokasikan anggaran pengujian awal sebesar **Rp500.000–Rp1.000.000** menggunakan **dana usaha/uang dingin** (dilarang memakai dana pinjaman berbunga sesuai etika Bab 1.2 poin 3).
 2. Jalankan 3 variasi video pendek Ad Creative di Meta Ads yang terhubung ke A/B *split-test* 50:50 LP:
-   * **Varian A (`?v=a`):** *"Tagihan Kos Terkirim Tepat Waktu dan Untung Bersih Terlihat Jelas, Cukup dari HP Anda."*
-   * **Varian B (`?v=b`):** *"Capek Mengetik Tagihan Satu per Satu dan Uang Kos Tercampur Belanja? Bereskan dari HP Sekali Klik."*
+   * **Varian A (`?v=a`):** *"Tagihan Kos Beres Tepat Waktu, Untung Bersih Kelihatan di HP."*
+   * **Varian B (`?v=b`):** *"Capek Nagih Satu-Satu dan Uang Kos Habis Tak Terasa? Bereskan di HP."*
 3. **Aturan Evaluasi Minimum 7 Hari (Bab 1.2 & Bab 5.1):**
    * Jangan mematikan iklan atau merombak LP sebelum akumulasi data **7 hari penuh** terkumpul.
    * Pantau *Hook Rate* iklan (target >= **30%**) dan CPC (target < **Rp1.500**). Jika *Hook Rate* di bawah **20%**, perbaiki 3 detik pertama video iklan dan uji kombinasi headline lain dari 10 variasi pada Lampiran B.

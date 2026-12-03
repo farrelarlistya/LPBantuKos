@@ -112,7 +112,7 @@ export function LandingPageClient({
 
         <div className="mt-4 rounded-xl border border-[#d7e2dc] bg-[#f2f7f4] p-3.5">
           <p className="text-xs font-semibold text-[#475a51]">
-            Bisa diatur mengikuti sistem kos Anda:
+            Cocok untuk semua sistem kos:
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             {UTILITY_MODELS.map((model) => (
@@ -136,9 +136,8 @@ export function LandingPageClient({
             Mulai Pakai Sekarang
           </button>
           <p className="mt-2 text-center text-xs leading-relaxed text-[#475a51]">
-            Pilihan paket mulai Rp35.000/bulan atau Paket Tahunan Promo{" "}
-            {initialPromoStatus.promoActive ? "Rp249.000/tahun" : "Rp299.000/tahun"} via QRIS
-            (normal Rp299.000/tahun). Langsung aktif beserta garansi 7 hari.
+            Mulai Rp35rb/bln atau Tahunan Promo{" "}
+            {initialPromoStatus.promoActive ? "Rp249rb" : "Rp299rb"} via QRIS. Garansi 7 hari.
           </p>
         </div>
       </section>
@@ -241,8 +240,7 @@ export function LandingPageClient({
             Amankan Akses Sekarang
           </button>
           <p className="mt-2 text-center text-xs text-[#475a51]">
-            Tersedia paket bulanan, 6 bulan, hingga paket tahunan hemat untuk seluruh kamar kos
-            Anda. Langsung aktif setelah bayar QRIS.
+            Pilih paket bulanan, 6 bulan, atau tahunan. Langsung aktif setelah bayar QRIS.
           </p>
         </div>
       </section>
@@ -302,13 +300,11 @@ export function LandingPageClient({
           id="pricing-heading"
           className="text-[23px] font-bold leading-[1.3] text-[#13221b] sm:text-[26px]"
         >
-          Pilih paket yang paling sesuai dengan kenyamanan Anda
+          Pilih paket paling nyaman buat Anda
         </h2>
-        <p className="mt-3 text-[16px] leading-[1.65] text-[#475a51]">
-          Bandingkan dengan kerugian jika satu kamar saja terlewat ditagih atau satu kali uang
-          perbaikan kos tercampur uang belanja tanpa tercatat. Semua pilihan paket di bawah berlaku
-          untuk <strong className="text-[#13221b]">seluruh kamar kos Anda</strong>, tanpa tambahan
-          biaya per pintu.
+        <p className="mt-2 text-[16px] leading-[1.6] text-[#475a51]">
+          Berlaku untuk <strong className="text-[#13221b]">seluruh kamar kos Anda</strong>. Tidak
+          ada tambahan biaya per pintu.
         </p>
 
         <div className="mt-6 space-y-4">
@@ -401,22 +397,12 @@ export function LandingPageClient({
           id="scarcity-heading"
           className="text-[22px] font-bold leading-[1.3] text-[#13221b] sm:text-[24px]"
         >
-          Kuota Promo Paket Tahunan Rp249.000 Dibatasi untuk {initialPromoStatus.quotaLimit}{" "}
-          Pemilik Kos Pertama
+          Promo Tahunan Rp249.000 hanya untuk {initialPromoStatus.quotaLimit} pemilik kos pertama
         </h2>
-        <p className="mt-3 text-[15.5px] leading-[1.65] text-[#475a51]">
-          Harga pembukaan Paket Tahunan <strong className="text-[#13221b]">Rp249.000/tahun</strong>{" "}
-          di atas kami batasi hanya untuk{" "}
-          <strong className="text-[#13221b]">
-            {initialPromoStatus.quotaLimit} pemilik kos pendaftar pertama
-          </strong>{" "}
-          pada gelombang peluncuran ini, atau hingga hitungan mundur di bawah berakhir.
-        </p>
-        <p className="mt-2.5 text-[15.5px] leading-[1.65] text-[#475a51]">
-          Pembatasan ini kami lakukan agar tim kami bisa mendampingi setiap pemilik kos yang baru
-          mendaftar lewat WhatsApp dengan fokus dan cepat. Begitu kuota{" "}
-          {initialPromoStatus.quotaLimit} orang terpenuhi atau waktu habis, tarif Paket Tahunan
-          kembali ke harga normal Rp299.000/tahun.
+        <p className="mt-2.5 text-[15.5px] leading-[1.6] text-[#475a51]">
+          Dibatasi {initialPromoStatus.quotaLimit} pendaftar pertama atau hingga waktu habis agar
+          tim kami fokus mendampingi lewat WA. Setelah kuota penuh, tarif kembali normal{" "}
+          <strong className="text-[#13221b]">Rp299.000/tahun</strong>.
         </p>
 
         <PromoScarcityBlock initialStatus={initialPromoStatus} />
@@ -430,12 +416,9 @@ export function LandingPageClient({
           >
             Ambil Promo Sekarang
           </button>
-          <p className="mt-3 text-center text-xs leading-relaxed text-[#475a51]">
-            Untuk mendaftar, klik tombol di atas agar langsung terhubung ke halaman pembayaran QRIS
-            yang mendukung seluruh aplikasi m-banking, GoPay, OVO, dan DANA. Begitu pembayaran
-            berhasil, akses aplikasi langsung aktif seketika dan file bonus siap langsung diunduh.
-            Jika ingin bertanya lebih dulu sebelum membayar, hubungi WhatsApp Customer Service ramah
-            kami lewat tautan di bawah tombol ini.
+          <p className="mt-2.5 text-center text-xs leading-relaxed text-[#475a51]">
+            Bayar aman via QRIS (m-banking, GoPay, OVO, DANA). Akses langsung aktif dan bonus siap
+            diunduh.
           </p>
 
           <div className="mt-4 text-center">
@@ -464,7 +447,7 @@ export function LandingPageClient({
           id="faq-heading"
           className="text-[22px] font-bold leading-[1.3] text-[#13221b] sm:text-[24px]"
         >
-          Masih ada pertanyaan sebelum mencoba? Berikut jawaban singkatnya:
+          Masih ragu? Cek jawaban singkatnya:
         </h2>
 
         <FaqAccordion />
@@ -478,7 +461,7 @@ export function LandingPageClient({
             Mulai Pakai Sekarang
           </button>
           <p className="mt-2 text-center text-xs text-[#475a51]">
-            Pembayaran aman lewat QRIS, langsung aktif, garansi 7 hari uang kembali.
+            Bayar via QRIS, langsung aktif, garansi 7 hari uang kembali.
           </p>
         </div>
       </section>
