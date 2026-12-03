@@ -195,8 +195,8 @@ export function CheckoutModal({
                         </div>
                         <p className="mt-0.5 text-xs text-[#475a51]">
                           {plan.includesBonus
-                            ? "Termasuk gratis 3 panduan bonus senilai Rp175.000"
-                            : "Akses penuh aplikasi tanpa bonus panduan"}
+                            ? "Termasuk gratis 3 panduan urus penghuni (senilai Rp175.000)"
+                            : "Akses penuh semua fitur BantuKos untuk seluruh kamar"}
                         </p>
                       </div>
                     </div>

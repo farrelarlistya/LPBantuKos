@@ -43,7 +43,7 @@ export function SolutionPhoneVector() {
         </div>
       </div>
       <figcaption className="mt-3 text-center text-xs text-[#475a51]">
-        Ilustrasi grafik tampilan BantuKos di layar HP (aset foto nyata akan dipasang saat rilis)
+        Gambaran tampilan daftar kamar dan kas kos BantuKos di layar HP Anda.
       </figcaption>
     </figure>
   );
@@ -97,7 +97,7 @@ export function ProofWhatsAppVector() {
           <strong className="font-receipt-mono">Rp1.150.000</strong> (sewa kamar + iuran kebersihan).
         </p>
         <p className="mt-1.5">
-          Kalau sudah transfer, kabari saya ya Mas agar langsung saya kirimkan kuitansi resminya. Terima kasih.
+          Kalau sudah transfer, kabari saya ya Mas agar langsung saya kirimkan kuitansinya. Terima kasih.
         </p>
         <p className="mt-1.5 text-right text-[11px] text-[#15803d]">08.15 WIB - Dibaca</p>
       </div>
@@ -110,7 +110,7 @@ export function ProofCashflowVector() {
     <div className="rounded-lg border border-[#d7e2dc] bg-white p-4 text-xs">
       <div className="mb-3 flex items-center justify-between border-b border-[#d7e2dc] pb-2">
         <span className="font-bold text-[#13221b]">Laporan Kas Kos Bulanan</span>
-        <span className="text-[#475a51]">Khusus Rekening Kos</span>
+        <span className="text-[#475a51]">Catatan Khusus Kos</span>
       </div>
       <div className="space-y-2">
         <div className="flex justify-between rounded bg-[#f2f7f4] px-3 py-2">

@@ -102,14 +102,14 @@ export function HeroDemoPlayer({ hasDemoVideo = false }: { hasDemoVideo?: boolea
     <div className="overflow-hidden rounded-xl border border-[#d7e2dc] bg-[#f2f7f4]">
       {/* Frame atas player terisolasi (tanpa tautan keluar) */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f2f7f4] p-4 sm:p-6">
-        {/* Badge keterangan jujur & indikator bisu */}
+        {/* Badge judul & indikator bisu */}
         <div className="mb-3 flex items-center justify-between text-xs text-[#475a51]">
-          <span className="rounded bg-white px-2 py-0.5 font-medium text-[#13221b] ring-1 ring-[#d7e2dc]">
-            Simulasi demo {Math.floor(elapsed)}d / {TOTAL_SECONDS}d
+          <span className="rounded bg-white px-2.5 py-0.5 font-semibold text-[#13221b] ring-1 ring-[#d7e2dc]">
+            Cara Kerja BantuKos
           </span>
           <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 ring-1 ring-[#d7e2dc]">
             <VolumeX className="h-3.5 w-3.5" />
-            Teks layar
+            Tanpa suara
           </span>
         </div>
 
@@ -273,48 +273,51 @@ export function HeroDemoPlayer({ hasDemoVideo = false }: { hasDemoVideo?: boolea
       </div>
 
       <div className="border-t border-[#d7e2dc] bg-white px-3 py-2.5 sm:px-4">
-        <p className="text-xs font-semibold text-[#13221b] sm:text-sm">
-          {activeScene.caption}
-        </p>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs font-semibold text-[#13221b] sm:text-sm">
+            {activeScene.caption}
+          </p>
+          <button
+            type="button"
+            onClick={() => setPlaying((p) => !p)}
+            aria-label={playing ? "Jeda video" : "Putar video"}
+            className="inline-flex shrink-0 items-center gap-1 rounded border border-[#d7e2dc] bg-white px-2.5 py-1 text-xs font-semibold text-[#13221b] hover:bg-[#f2f7f4]"
+          >
+            {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            {playing ? "Jeda" : "Putar"}
+          </button>
+        </div>
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
             {SCENES.map((scene, idx) => (
               <button
                 key={scene.id}
                 type="button"
                 onClick={() => setElapsed(scene.startSec + 0.1)}
-                className={`rounded px-2 py-1 text-xs font-medium transition-colors ${
+                aria-label={scene.label}
+                className={`h-2 rounded-full transition-all ${
                   idx === activeIdx
-                    ? "bg-[#15803d] text-white"
-                    : "bg-[#f2f7f4] text-[#475a51] hover:bg-[#d7e2dc]"
+                    ? "w-6 bg-[#15803d]"
+                    : "w-2 bg-[#d7e2dc] hover:bg-[#475a51]/40"
                 }`}
-              >
-                {scene.label}
-              </button>
+              />
             ))}
+            <span className="ml-1.5 text-[11px] font-medium text-[#475a51]">
+              {activeScene.label}
+            </span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Jeda simulasi" : "Putar simulasi"}
-              className="inline-flex items-center gap-1 rounded border border-[#d7e2dc] bg-white px-2.5 py-1 text-xs font-semibold text-[#13221b] hover:bg-[#f2f7f4]"
-            >
-              {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              {playing ? "Jeda" : "Putar"}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setElapsed(0);
-                setPlaying(true);
-              }}
-              aria-label="Putar ulang dari awal"
-              className="inline-flex items-center gap-1 rounded border border-[#d7e2dc] bg-white px-2 py-1 text-xs text-[#475a51] hover:bg-[#f2f7f4]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setElapsed(0);
+              setPlaying(true);
+            }}
+            aria-label="Putar ulang dari awal"
+            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#475a51] hover:text-[#13221b]"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Ulangi
+          </button>
         </div>
       </div>
     </div>

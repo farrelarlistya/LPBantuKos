@@ -43,11 +43,6 @@ export function ProofGallery() {
             <p className="mt-2.5 text-sm text-[#475a51]">{item.caption}</p>
           </div>
         ))}
-
-        {/* Slot transparan untuk bukti pengguna awal nyata (batas total maksimal 7 visual) */}
-        <div className="rounded-xl border border-dashed border-[#d7e2dc] bg-white p-4 text-sm text-[#475a51]">
-          {SOCIAL_PROOF_SECTION.betaNotice}
-        </div>
       </div>
 
       {/* Modal perbesar lokal tanpa keluar dari halaman */}

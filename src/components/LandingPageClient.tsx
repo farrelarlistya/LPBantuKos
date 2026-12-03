@@ -104,8 +104,8 @@ export function LandingPageClient({
         </p>
       </section>
 
-      {/* BAGIAN 2: VIDEO OPENING & TITIK CTA 1 */}
-      <section className="mt-6" aria-label="Video demo dan pilihan mulai">
+      {/* BAGIAN 2: VIDEO OPENING */}
+      <section className="mt-6" aria-label="Video demo cara kerja BantuKos">
         <HeroDemoPlayer hasDemoVideo={hasDemoVideo} />
 
         <p className="mt-5 text-[16.5px] leading-[1.65] text-[#13221b]">
@@ -126,21 +126,6 @@ export function LandingPageClient({
               </span>
             ))}
           </div>
-        </div>
-
-        {/* Titik CTA 1 (Hero Section) */}
-        <div className="mt-5">
-          <button
-            type="button"
-            onClick={() => openCheckout("cta_1_hero", "annual")}
-            className="flex min-h-[52px] w-full items-center justify-center rounded-xl bg-[#15803d] px-5 py-3.5 text-base font-bold text-white transition-colors hover:bg-[#166534]"
-          >
-            Mulai Pakai Sekarang
-          </button>
-          <p className="mt-2 text-center text-xs leading-relaxed text-[#475a51]">
-            Mulai Rp35rb/bln atau Tahunan Promo{" "}
-            {initialPromoStatus.promoActive ? "Rp249rb" : "Rp299rb"} via QRIS. Garansi 7 hari.
-          </p>
         </div>
       </section>
 
@@ -206,7 +191,7 @@ export function LandingPageClient({
         </div>
       </section>
 
-      {/* BAGIAN 5: BENEFIT (7 MANFAAT UTAMA + AFTER-SALES) & TITIK CTA 2 */}
+      {/* BAGIAN 5: BENEFIT (7 MANFAAT UTAMA + AFTER-SALES) */}
       <section className="mt-12" aria-labelledby="benefits-heading">
         <h2
           id="benefits-heading"
@@ -230,20 +215,6 @@ export function LandingPageClient({
               </p>
             </div>
           ))}
-        </div>
-
-        {/* Titik CTA 2 (Setelah Rincian Manfaat) */}
-        <div className="mt-7">
-          <button
-            type="button"
-            onClick={() => openCheckout("cta_2_benefit", "annual")}
-            className="flex min-h-[52px] w-full items-center justify-center rounded-xl bg-[#15803d] px-5 py-3.5 text-base font-bold text-white transition-colors hover:bg-[#166534]"
-          >
-            Amankan Akses Sekarang
-          </button>
-          <p className="mt-2 text-center text-xs text-[#475a51]">
-            Pilih paket bulanan, 6 bulan, atau tahunan. Langsung aktif setelah bayar QRIS.
-          </p>
         </div>
       </section>
 
@@ -296,8 +267,8 @@ export function LandingPageClient({
         </div>
       </section>
 
-      {/* BAGIAN 8: PENAWARAN HARGA 3 PERIODE, REKAP, & GARANSI */}
-      <section className="mt-12" aria-labelledby="pricing-heading">
+      {/* BAGIAN 8: PENAWARAN HARGA (3 OPSI CTA), REKAP, & GARANSI */}
+      <section id="paket-harga" className="mt-12" aria-labelledby="pricing-heading">
         <h2
           id="pricing-heading"
           className="text-[23px] font-bold leading-[1.3] text-[#13221b] sm:text-[26px]"
@@ -348,13 +319,13 @@ export function LandingPageClient({
               <button
                 type="button"
                 onClick={() => openCheckout("cta_3_scarcity", plan.id)}
-                className={`mt-4 flex min-h-[46px] w-full items-center justify-center rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${
+                className={`mt-4 flex min-h-[48px] w-full items-center justify-center rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${
                   plan.isFeatured
                     ? "bg-[#15803d] text-white hover:bg-[#166534]"
                     : "border border-[#15803d] bg-white text-[#15803d] hover:bg-[#f2f7f4]"
                 }`}
               >
-                Pilih {plan.name} Sekarang
+                {plan.buttonLabel}
               </button>
             </div>
           ))}
@@ -457,17 +428,28 @@ export function LandingPageClient({
 
         <FaqAccordion />
 
-        <div className="mt-6">
-          <button
-            type="button"
-            onClick={() => openCheckout("cta_4_faq", "annual")}
-            className="flex min-h-[52px] w-full items-center justify-center rounded-xl bg-[#15803d] px-5 py-3.5 text-base font-bold text-white transition-colors hover:bg-[#166534]"
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm">
+          <a
+            href="#paket-harga"
+            className="rounded-xl bg-[#15803d] px-5 py-3 font-bold text-white transition-colors hover:bg-[#166534]"
           >
-            Mulai Pakai Sekarang
-          </button>
-          <p className="mt-2 text-center text-xs text-[#475a51]">
-            Bayar via QRIS, langsung aktif, garansi 7 hari uang kembali.
-          </p>
+            Lihat Pilihan Paket di Atas
+          </a>
+          <a
+            href={waCsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackMetaEvent("Contact", {
+                source: "faq_wa_cs",
+                variant,
+              })
+            }
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#d7e2dc] bg-white px-4 py-3 font-semibold text-[#13221b] hover:bg-[#f2f7f4]"
+          >
+            <MessageCircle className="h-4 w-4 text-[#15803d]" />
+            Tanya Lewat WhatsApp
+          </a>
         </div>
       </section>
 

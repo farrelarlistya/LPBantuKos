@@ -96,16 +96,16 @@ Susun komponen di Next.js mengikuti urutan kaku [draf_landing_page_high_conversi
 
 | Urutan Blok | Referensi Draf Pasca-Audit | Implementasi Komponen Next.js |
 | :--- | :--- | :--- |
-| **Blok 1: Hero Headline** | Bagian 1 (Baris 19–28) | Komponen `HeroHeadline` membaca parameter varian `?v=a` atau `?v=b` untuk menampilkan salah satu dari 2 kandidat *split-test*. |
-| **Blok 2: Media Pembuka & CTA 1** | Bagian 2 (Baris 32–52) | Komponen `<video autoPlay muted loop playsInline poster="/poster-hero.webp">` di-host lokal dari `/public/video/` pada Vercel (nol *link out* YouTube), disusul Micro-Copy, 4 lencana model kos, dan tombol **CTA 1** (`Mulai Pakai Sekarang`). |
-| **Blok 3: Problems** | Bagian 3 (Baris 55–68) | Daftar 5 pertanyaan *Momentum YA* dengan kartu bersih bernomor `1–5` dan kalimat transisi bawah. |
-| **Blok 4: Solutions** | Bagian 4 (Baris 71–83) | Deskripsi lugas + komponen gambar *high-res* (tahap awal pakai grafik vektor/placeholder; wajib tukar foto nyata pasca-MVP) + 2 blok keunggulan utama. |
-| **Blok 5: Benefit & CTA 2** | Bagian 5 (Baris 86–116) | 7 poin manfaat bernomor `1–7` (tanpa emoji dekoratif pada teks; poin 7 menegaskan layanan pendampingan WA) + tombol **CTA 2** (`Amankan Akses Sekarang`). |
-| **Blok 6: Social Proof** | Bagian 6 (Baris 119–136) | Galeri maksimal 7 gambar (*lazy-loaded*, format WebP, fitur *tap-to-zoom* modal lokal) menampilkan placeholder/vektor mockup saat bangun awal lalu ditukar tangkapan layar asli MVP + slot testimoni beta asli. |
-| **Blok 7: Bonus** | Bagian 7 (Baris 140–153) | 3 kartu bonus relevan dengan label nominal `Rp65.000`, `Rp60.000`, dan `Rp50.000` (gratis untuk Paket 6 Bulan & 1 Tahun). |
-| **Blok 8: Pricing 3 Periode & Garansi** | Bagian 8 (Baris 157–185) | Kartu perbandingan 3 periode (Bulanan Rp35.000, 6 Bulan Rp165.000, dan **Tahunan Promo Rp249.000** dengan harga normal ~~Rp299.000~~ dicoret), rekap lengkap isi paket, serta kotak **Garansi 7 Hari Coba Tanpa Risiko**. |
-| **Blok 9: Scarcity & CTA 3** | Bagian 9 (Baris 188–205) | Mengambil data dari `/api/promo-status` untuk menampilkan sisa kuota riil dari 20 pemilik kos pertama + timer menuju batas gelombang, diikuti **CTA 3** (`Ambil Promo Sekarang`), teks konfirmasi QRIS Mayar, dan tautan WhatsApp CS. |
-| **Blok 10: FAQ Penutup** | Bagian Tambahan (Baris 208–234) | *Accordion* 6 poin (menjelaskan login gampang No. WA + PIN 6 angka, opsi non-meteran, pengiriman dari WA pribadi, aman ganti HP, nol potong saldo otomatis, dan klaim garansi 7 hari) + CTA pengingat di paling bawah. |
+| **Blok 1: Hero Headline** | Bagian 1 (Baris 19–25) | Komponen `HeroHeadline` membaca parameter varian `?v=a` atau `?v=b` untuk menampilkan salah satu dari 2 kandidat *split-test*. |
+| **Blok 2: Media Pembuka** | Bagian 2 (Baris 29–37) | Komponen player demo interaktif terisolasi di Vercel (nol *link out* YouTube; otomatis beralih ke `<video>` bila MP4 lokal tersedia), disusul Micro-Copy dan 4 lencana istilah awam model kos. Tanpa tombol beli prematur di bagian atas. |
+| **Blok 3: Problems** | Bagian 3 (Baris 41–51) | Daftar 5 pertanyaan *Momentum YA* dengan kartu bersih bernomor `1–5` dan kalimat transisi bawah. |
+| **Blok 4: Solutions** | Bagian 4 (Baris 55–65) | Deskripsi lugas + gambaran tampilan aplikasi di HP + 2 blok keunggulan utama. |
+| **Blok 5: Benefit** | Bagian 5 (Baris 69–79) | 7 poin manfaat bernomor `1–7` (termasuk layanan pendampingan WA di poin 7), tanpa tombol beli prematur sebelum pembaca melihat bukti dan harga. |
+| **Blok 6: Pratinjau Hasil Nyata** | Bagian 6 (Baris 83–91) | Galeri 3 pratinjau hasil kerja (kuitansi resmi, pesan tagihan WA pribadi, laporan kas kos) dengan modal *tap-to-zoom* lokal tanpa pernyataan merendahkan diri maupun slot kosong. |
+| **Blok 7: Bonus** | Bagian 7 (Baris 95–103) | 3 kartu bonus relevan dengan label nominal `Rp65.000`, `Rp60.000`, dan `Rp50.000` (gratis untuk Paket 6 Bulan & 1 Tahun). |
+| **Blok 8: Penawaran 3 Opsi CTA & Garansi** | Bagian 8 (Baris 107–132) | Tiga opsi kartu paket dengan 3 tombol CTA utama (**Pilih Paket 1 Bulan** Rp35.000, **Pilih Paket 6 Bulan** Rp165.000, **Ambil Paket 1 Tahun** Rp249.000 dari ~~Rp299.000~~), rekap isi paket, dan kotak **Garansi 7 Hari Coba Tanpa Risiko**. |
+| **Blok 9: Scarcity & Penutup** | Bagian 9 (Baris 136–147) | Mengambil data dari `/api/promo-status` untuk menampilkan sisa kuota riil dari 20 pemilik kos pertama + timer menuju batas gelombang, diikuti tombol promo penutup (`Ambil Promo Sekarang`) dan tautan WhatsApp CS. |
+| **Blok 10: FAQ Penutup** | Bagian Tambahan (Baris 151–173) | *Accordion* 6 poin dalam bahasa awam + tautan gulir kembali ke `#paket-harga` dan tautan tanya via WhatsApp. |
 
 ### Langkah 3.3: Pemeriksaan Kebersihan Bahasa & Kecepatan
 * Pastikan seluruh teks render akhir memiliki **0** *em dash* (`—`), **0** emoji dekoratif, dan **0** kata teknis terlarang (*PWA, browser, database, instal, Play Store, Android, iPhone, memori HP, PDF*).
