@@ -87,10 +87,10 @@ Karena keputusan Anda tetap memakai subdomain `.vercel.app` seterusnya (termasuk
 Susun komponen di Next.js mengikuti urutan kaku [draf_landing_page_high_conversion_pasca_audit.md](file:///c:/Penyimpanan%20utama/Desktop/BELAJAR/ProDigMeta/LandingPage/draf_landing_page_high_conversion_pasca_audit.md) tanpa menukar posisi Bagian 1–5 maupun Bagian 7–9.
 
 ### Langkah 3.1: Standar Visual & Navigasi Mobile-First
-* Kontainer utama `max-width: 640px` terpusat, margin samping `16px–20px` di mobile.
-* Ukuran teks isi `16px–18px` (`line-height: 1.6`), kontras tinggi (`#111827` pada latar `#FFFFFF` / `#F8FAFC`).
-* Nol *navbar* atas dan nol tautan keluar pada *footer* agar pengunjung fokus membaca hingga menekan salah satu tombol CTA.
-* Seluruh tombol CTA membuka **Modal/Drawer Pilih Paket & Isi Data Ringan (Nama, No. WA, Email)** yang menyorot **Paket 1 Tahun Promo Rp249.000** sebagai opsi teratas yang sudah terpilih (*pre-selected default*), diikuti opsi 6 Bulan (Rp165.000) dan Bulanan (Rp35.000), lalu tombol **"Lanjut Bayar QRIS"**.
+* Kontainer utama `max-width: 1120px` bergaya editorial asimetris (*grid* multi-kolom di layar besar, menumpuk rapi 1 kolom di HP dengan margin `16px–24px`), mengacu pada [referensiLayout.jpg](file:///c:/Penyimpanan%20utama/Desktop/BELAJAR/ProDigMeta/LandingPage/referensiLayout.jpg).
+* Ukuran teks isi `16px–17px` (`line-height: 1.65`), palet kontras tinggi (`#13221B` di atas `#FFFFFF` dan `#F2F7F4`, dengan dua pita aksen gelap `#13221B` di Hero dan Bagian Scarcity/Benefit).
+* Nol tautan keluar pada header maupun footer agar trafik tetap terkunci; header hanya menampilkan merek **BantuKos** dan tombol gulir internal ke `#paket-harga`.
+* Ketiga opsi paket di Bagian 8 memiliki masing-masing tombol CTA (ditambah CTA penutup di Scarcity) yang membuka **Modal Pilih Paket & Isi Data Ringan (Nama, No. WA, Email)** dengan **Paket 1 Tahun** terpilih bawaan, lalu tombol **"Lanjut Bayar QRIS"**.
 
 ### Langkah 3.2: Pemetaan Komponen Persis per Blok
 

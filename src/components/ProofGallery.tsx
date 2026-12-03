@@ -22,25 +22,27 @@ export function ProofGallery() {
 
   return (
     <>
-      <div className="mt-6 space-y-4">
+      <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
         {SOCIAL_PROOF_SECTION.items.map((item) => (
           <div
             key={item.id}
-            className="rounded-xl border border-[#d7e2dc] bg-[#f2f7f4] p-4"
+            className="flex flex-col justify-between rounded-xl border border-[#d7e2dc] bg-[#f2f7f4] p-4"
           >
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h3 className="text-base font-bold text-[#13221b]">{item.title}</h3>
-              <button
-                type="button"
-                onClick={() => setZoomId(item.id)}
-                className="inline-flex items-center gap-1 rounded border border-[#d7e2dc] bg-white px-2.5 py-1 text-xs font-medium text-[#13221b] hover:bg-[#f2f7f4]"
-              >
-                <Maximize2 className="h-3.5 w-3.5" />
-                Perbesar
-              </button>
+            <div>
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-[#13221b]">{item.title}</h3>
+                <button
+                  type="button"
+                  onClick={() => setZoomId(item.id)}
+                  className="inline-flex shrink-0 items-center gap-1 rounded border border-[#d7e2dc] bg-white px-2 py-1 text-xs font-medium text-[#13221b] hover:bg-[#f2f7f4]"
+                >
+                  <Maximize2 className="h-3 w-3" />
+                  Perbesar
+                </button>
+              </div>
+              {renderArtwork(item.id)}
             </div>
-            {renderArtwork(item.id)}
-            <p className="mt-2.5 text-sm text-[#475a51]">{item.caption}</p>
+            <p className="mt-3 text-xs leading-relaxed text-[#475a51]">{item.caption}</p>
           </div>
         ))}
       </div>

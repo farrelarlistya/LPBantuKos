@@ -8,7 +8,7 @@ export function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="mt-6 divide-y divide-[#d7e2dc] rounded-xl border border-[#d7e2dc] bg-white">
+    <div className="divide-y divide-[#d7e2dc] border-y border-[#d7e2dc] bg-white">
       {FAQ_ITEMS.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -17,7 +17,7 @@ export function FaqAccordion() {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left text-base font-bold text-[#13221b] hover:bg-[#f2f7f4]/60"
+              className="flex w-full items-center justify-between gap-4 py-4 text-left text-base font-bold text-[#13221b] transition-colors hover:text-[#15803d]"
             >
               <span>{item.q}</span>
               <ChevronDown
@@ -27,7 +27,7 @@ export function FaqAccordion() {
               />
             </button>
             {isOpen ? (
-              <div className="px-4 pb-4 text-[15px] leading-relaxed text-[#475a51]">
+              <div className="pb-4 text-[15px] leading-relaxed text-[#475a51]">
                 {item.a}
               </div>
             ) : null}
