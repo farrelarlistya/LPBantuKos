@@ -1,83 +1,117 @@
+"use client";
+
+import Image from "next/image";
+import { Send } from "lucide-react";
+
 export function SolutionPhoneVector() {
   return (
-    <figure className="overflow-hidden rounded-xl border border-[#d7e2dc] bg-[#f2f7f4] p-4 sm:p-6">
-      <div className="mx-auto max-w-sm rounded-2xl border-2 border-[#13221b] bg-white p-4">
-        <div className="mb-3 flex items-center justify-between border-b border-[#d7e2dc] pb-2.5">
+    <figure className="relative overflow-hidden rounded-2xl border border-[#e3dfd6] bg-[#f2efe9] p-4 shadow-editorial sm:p-6">
+      <div className="relative overflow-hidden rounded-xl border border-[#d8d1c5]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden">
+          <Image
+            src="/images/kos-kamar-hangat.jpg"
+            alt="Kamar kos modern bernuansa hangat dengan lampu tidur dan nakas kayu"
+            fill
+            sizes="(max-width: 1024px) 100vw, 540px"
+            className="object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#141210]/45 via-transparent to-transparent"
+          />
+        </div>
+      </div>
+
+      <div className="relative z-10 mx-auto -mt-20 max-w-sm overflow-hidden rounded-xl border border-[#181614]/20 bg-white p-4 shadow-editorial-lg sm:-mt-24">
+        <div className="mb-3 flex items-center justify-between border-b border-[#e3dfd6] pb-2.5">
           <div>
-            <p className="text-xs text-[#475a51]">BantuKos</p>
-            <p className="text-sm font-bold text-[#13221b]">Kos Melati Jaya (12 Kamar)</p>
+            <p className="text-[11px] font-medium text-[#625c54]">BantuKos</p>
+            <p className="font-display text-sm font-semibold text-[#181614]">Kos Melati Jaya</p>
           </div>
-          <span className="rounded bg-[#f2f7f4] px-2 py-1 text-xs font-semibold text-[#15803d]">
-            Token Mandiri
+          <span className="rounded-md bg-[#f2efe9] px-2 py-1 text-[11px] font-medium text-[#181614]">
+            12 Kamar
           </span>
         </div>
 
         <div className="mb-3 grid grid-cols-2 gap-2 text-xs">
-          <div className="rounded-lg border border-[#d7e2dc] bg-[#f2f7f4] p-2.5">
-            <p className="text-[#475a51]">Sudah Lunas</p>
-            <p className="font-receipt-mono mt-0.5 text-base font-bold text-[#15803d]">9 Kamar</p>
+          <div className="rounded-lg border border-[#e3dfd6] bg-[#faf9f6] p-2.5">
+            <p className="text-[#625c54]">Sudah Lunas</p>
+            <p className="font-receipt-mono mt-0.5 text-base font-semibold text-[#1e4d3b]">
+              9 Kamar
+            </p>
           </div>
-          <div className="rounded-lg border border-amber-200 bg-[#fef3c7] p-2.5">
-            <p className="text-[#92400e]">Perlu Ditagih</p>
-            <p className="font-receipt-mono mt-0.5 text-base font-bold text-[#92400e]">3 Kamar</p>
+          <div className="rounded-lg border border-[#dfd2bc] bg-[#f7f1e6] p-2.5">
+            <p className="text-[#78572d]">Jatuh Tempo</p>
+            <p className="font-receipt-mono mt-0.5 text-base font-semibold text-[#78572d]">
+              3 Kamar
+            </p>
           </div>
         </div>
 
         <div className="space-y-2 text-xs">
-          <div className="flex items-center justify-between rounded-lg border border-[#d7e2dc] px-3 py-2">
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-[#e3dfd6] bg-[#faf9f6] p-3">
             <div>
-              <p className="font-semibold text-[#13221b]">Kamar B-01 (Sari)</p>
-              <p className="text-[#475a51]">Jatuh tempo hari ini</p>
+              <p className="font-semibold text-[#181614]">Kamar B-01 (Sari)</p>
+              <p className="font-receipt-mono mt-0.5 text-xs font-semibold text-[#181614]">
+                Rp1.100.000
+              </p>
             </div>
-            <span className="rounded bg-[#15803d] px-2.5 py-1 font-semibold text-white">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[#1e4d3b] px-2.5 py-1.5 text-[11px] font-medium text-white">
+              <Send className="h-3 w-3" />
               Kirim WA
             </span>
           </div>
-          <div className="flex items-center justify-between rounded-lg border border-[#d7e2dc] px-3 py-2">
+
+          <div className="flex items-center justify-between rounded-lg border border-[#e3dfd6] px-3 py-2.5">
             <div>
-              <p className="font-semibold text-[#13221b]">Kas Kos Bulan Ini</p>
-              <p className="text-[#475a51]">Terpisah dari uang belanja</p>
+              <p className="font-medium text-[#181614]">Kas Kos Bulan Ini</p>
+              <p className="text-[11px] text-[#625c54]">Terpisah dari belanja harian</p>
             </div>
-            <span className="font-receipt-mono font-bold text-[#13221b]">Rp10.850.000</span>
+            <span className="font-receipt-mono font-semibold text-[#181614]">Rp10.850.000</span>
           </div>
         </div>
       </div>
-      <figcaption className="mt-3 text-center text-xs text-[#475a51]">
-        Gambaran tampilan daftar kamar dan kas kos BantuKos di layar HP Anda.
-      </figcaption>
     </figure>
   );
 }
 
 export function ProofReceiptVector() {
   return (
-    <div className="rounded-lg border border-[#d7e2dc] bg-white p-4 text-xs">
-      <div className="flex items-start justify-between border-b border-dashed border-[#d7e2dc] pb-3">
+    <div className="rounded-xl border border-[#e3dfd6] bg-white p-4 text-xs shadow-sm">
+      <div className="flex items-start justify-between border-b border-dashed border-[#d8d2c7] pb-3">
         <div>
-          <p className="font-bold text-[#13221b]">KOS MELATI JAYA</p>
-          <p className="text-[#475a51]">Tanda Terima Pembayaran Sewa</p>
+          <p className="font-display font-semibold tracking-tight text-[#181614]">KOS MELATI JAYA</p>
+          <p className="text-[#625c54]">Tanda Terima Pembayaran Sewa</p>
         </div>
-        <span className="rounded bg-[#15803d] px-2 py-0.5 font-bold text-white">LUNAS</span>
+        <span className="rounded bg-[#1e4d3b] px-2 py-0.5 text-[11px] font-semibold text-white">
+          LUNAS
+        </span>
       </div>
-      <div className="mt-3 space-y-1.5 text-[#475a51]">
-        <div className="flex justify-between">
-          <span>No. Kuitansi</span>
-          <span className="font-receipt-mono font-semibold text-[#13221b]">BK-2026-041</span>
+      <div className="mt-3 space-y-1.5 text-[#625c54]">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="shrink-0">No. Kuitansi</span>
+          <span className="font-receipt-mono text-right font-medium text-[#181614]">
+            BK-2026-041
+          </span>
         </div>
-        <div className="flex justify-between">
-          <span>Penghuni</span>
-          <span className="font-semibold text-[#13221b]">Sari Wulandari (B-03)</span>
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="shrink-0">Penghuni</span>
+          <span className="text-right font-medium text-[#181614]">
+            Sari Wulandari (B-03)
+          </span>
         </div>
-        <div className="flex justify-between">
-          <span>Periode Sewa</span>
-          <span className="text-[#13221b]">Desember 2026</span>
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="shrink-0">Periode Sewa</span>
+          <span className="text-right text-[#181614]">Desember 2026</span>
         </div>
-        <div className="flex justify-between border-t border-[#d7e2dc] pt-2 text-sm font-bold text-[#13221b]">
-          <span>Total Diterima</span>
-          <span className="font-receipt-mono text-[#15803d]">Rp1.200.000</span>
+        <div className="flex items-baseline justify-between gap-3 border-t border-[#e3dfd6] pt-2 text-[13px] font-semibold text-[#181614]">
+          <span className="shrink-0">Total Diterima</span>
+          <span className="font-receipt-mono whitespace-nowrap text-[#1e4d3b]">
+            Rp1.200.000
+          </span>
         </div>
       </div>
-      <p className="mt-3 text-[11px] text-[#475a51]">
+      <p className="mt-3 text-[11px] text-[#625c54]">
         Dicatat lewat BantuKos pada 03 Des 2026
       </p>
     </div>
@@ -86,20 +120,23 @@ export function ProofReceiptVector() {
 
 export function ProofWhatsAppVector() {
   return (
-    <div className="rounded-lg border border-[#d7e2dc] bg-[#f2f7f4] p-4 text-xs">
-      <div className="mb-2 flex items-center justify-between border-b border-[#d7e2dc] pb-2">
-        <span className="font-bold text-[#13221b]">WhatsApp Pribadi Anda</span>
-        <span className="text-[#15803d]">Nomor Asli Pemilik</span>
+    <div className="rounded-xl border border-[#e3dfd6] bg-[#edeae3] p-4 text-xs">
+      <div className="mb-2.5 flex items-center justify-between border-b border-[#dad4c9] pb-2">
+        <span className="font-semibold text-[#181614]">WhatsApp Pribadi Anda</span>
+        <span className="font-medium text-[#1e4d3b]">Nomor Asli Pemilik</span>
       </div>
-      <div className="ml-auto max-w-[92%] rounded-lg border border-[#d7e2dc] bg-white p-3 leading-relaxed text-[#13221b]">
+      <div className="ml-auto max-w-[94%] rounded-xl border border-[#dad4c9] bg-white p-3 leading-relaxed text-[#181614] shadow-sm">
         <p>
           Selamat pagi Mas Andi, izin mengingatkan jadwal sewa Kamar A-02 untuk bulan ini sebesar{" "}
           <strong className="font-receipt-mono">Rp1.150.000</strong> (sewa kamar + iuran kebersihan).
         </p>
         <p className="mt-1.5">
-          Kalau sudah transfer, kabari saya ya Mas agar langsung saya kirimkan kuitansinya. Terima kasih.
+          Kalau sudah transfer, kabari saya ya Mas agar langsung saya kirimkan kuitansinya. Terima
+          kasih.
         </p>
-        <p className="mt-1.5 text-right text-[11px] text-[#15803d]">08.15 WIB - Dibaca</p>
+        <p className="mt-1.5 text-right text-[11px] font-medium text-[#1e4d3b]">
+          08.15 WIB - Dibaca
+        </p>
       </div>
     </div>
   );
@@ -107,23 +144,29 @@ export function ProofWhatsAppVector() {
 
 export function ProofCashflowVector() {
   return (
-    <div className="rounded-lg border border-[#d7e2dc] bg-white p-4 text-xs">
-      <div className="mb-3 flex items-center justify-between border-b border-[#d7e2dc] pb-2">
-        <span className="font-bold text-[#13221b]">Laporan Kas Kos Bulanan</span>
-        <span className="text-[#475a51]">Catatan Khusus Kos</span>
+    <div className="rounded-xl border border-[#e3dfd6] bg-white p-4 text-xs shadow-sm">
+      <div className="mb-3 flex items-center justify-between border-b border-[#e3dfd6] pb-2">
+        <span className="font-semibold text-[#181614]">Laporan Kas Kos Bulanan</span>
+        <span className="text-[#625c54]">Catatan Khusus Kos</span>
       </div>
       <div className="space-y-2">
-        <div className="flex justify-between rounded bg-[#f2f7f4] px-3 py-2">
-          <span className="text-[#475a51]">Total Sewa Masuk (12 kamar)</span>
-          <span className="font-receipt-mono font-bold text-[#13221b]">Rp14.400.000</span>
+        <div className="flex items-center justify-between gap-3 rounded-lg bg-[#faf9f6] px-3 py-2">
+          <span className="text-[#625c54]">Sewa Masuk (12 kamar)</span>
+          <span className="font-receipt-mono shrink-0 whitespace-nowrap font-semibold text-[#181614]">
+            Rp14.400.000
+          </span>
         </div>
-        <div className="flex justify-between rounded bg-amber-50 px-3 py-2">
-          <span className="text-[#92400e]">Ganti keran, token umum, sampah</span>
-          <span className="font-receipt-mono font-bold text-[#92400e]">- Rp650.000</span>
+        <div className="flex items-center justify-between gap-3 rounded-lg bg-[#f7f1e6] px-3 py-2">
+          <span className="text-[#78572d]">Servis, listrik umum, sampah</span>
+          <span className="font-receipt-mono shrink-0 whitespace-nowrap font-semibold text-[#78572d]">
+            - Rp650.000
+          </span>
         </div>
-        <div className="flex justify-between rounded bg-[#15803d] px-3 py-2.5 text-sm font-bold text-white">
-          <span>Sisa Untung Bersih Kos</span>
-          <span className="font-receipt-mono">Rp13.750.000</span>
+        <div className="flex items-center justify-between gap-3 rounded-lg bg-[#141210] px-3 py-2.5 text-[13px] font-semibold text-white">
+          <span>Untung Bersih Kos</span>
+          <span className="font-receipt-mono shrink-0 whitespace-nowrap text-[#dec08f]">
+            Rp13.750.000
+          </span>
         </div>
       </div>
     </div>

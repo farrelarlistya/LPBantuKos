@@ -31,7 +31,7 @@
 | 10 | Lemari Pakaian / Meja / Kursi | `Ada / Tidak` | `Utuh / Engsel Longgar` | |
 | 11 | Keran Air, Shower, & Saluran Pembuangan | `Ada / Tidak` | `Lancar / Rembes` | |
 | 12 | Kloset & Bak / Ember Kamar Mandi | `Ada / Tidak` | `Bersih / Lancar` | |
-| 13 | Angka Meteran Listrik / Air Awal *(bila ada)* | `Ada / Tidak` | Angka awal: `...........` | Kosongkan jika pakai token mandiri/all-in |
+| 13 | Token Listrik Awal *(bila token mandiri)* | `Ada / Tidak` | Sisa token awal: `...........` | Kosongkan jika listrik masuk harga sewa |
 
 ---
 

@@ -15,6 +15,11 @@ export interface PricingPlan {
   buttonLabel: string;
 }
 
+export interface HighlightSegment {
+  text: string;
+  highlight?: boolean;
+}
+
 export const BRAND_NAME = "BantuKos";
 
 export const HEADLINE_VARIANTS: Record<
@@ -23,124 +28,162 @@ export const HEADLINE_VARIANTS: Record<
 > = {
   a: {
     id: "a",
-    label: "Varian A (Harapan + Keunggulan)",
-    headline: "Tagihan Kos Beres Tepat Waktu, Untung Bersih Kelihatan di HP.",
+    label: "Varian A (Kekurangan + Kelebihan)",
+    headline:
+      "Masih Pusing Rekap Buku Kos Manual? Rapikan Tagihan & Kas Cukup Pakai HP.",
     subheadline:
-      "Kirim tagihan dan kuitansi lewat WA pribadi Anda, plus pisahkan kas kos dari belanja harian.",
+      "Temukan cara lebih tenang dan tertata mengelola kos Anda bersama BantuKos.",
   },
   b: {
     id: "b",
-    label: "Varian B (Masalah + Keunggulan)",
-    headline: "Capek Nagih Satu-Satu dan Uang Kos Habis Tak Terasa? Bereskan di HP.",
+    label: "Varian B (Harapan + Kelebihan)",
+    headline: "Tagihan Beres, Untung Kos Jelas Cukup 1 Klik WA.",
     subheadline:
-      "Kirim tagihan dan kuitansi lewat WA pribadi Anda, plus pisahkan kas kos dari belanja harian.",
+      "Temukan cara lebih tenang dan tertata mengelola kos Anda bersama BantuKos.",
   },
 };
 
-export const HERO_MICRO_COPY =
-  "Cek kamar yang jatuh tempo, kirim tagihan plus kuitansi ke WA dalam 1 klik. Langsung dibuka dari HP.";
-
 export const UTILITY_MODELS = [
-  "Listrik Token (Isi Sendiri)",
+  "Listrik Token (Token Mandiri)",
   "Listrik Masuk Harga Sewa",
-  "Hitung Meteran Listrik / Air",
-  "Patungan Tagihan PLN / PDAM",
 ] as const;
 
-export const PROBLEMS_SECTION = {
-  heading: "Masih sering kejadian hal ini di kos Anda?",
+export const VIDEO_SECTION = {
+  introPrefix: "Perhatikan ",
+  introHighlight: "video ringkas",
+  introSuffix: " berikut:",
+  caption:
+    "Cek kamar jatuh tempo, kirim tagihan plus kuitansi ke WA dalam 1 klik. Langsung dibuka dari HP.",
+};
+
+export const PROBLEMS_SECTION: {
+  heading: string;
+  items: HighlightSegment[][];
+  closing: string;
+} = {
+  heading:
+    "Masih sering ngalamin masalah seperti bapak di awal video tadi di kos Anda?",
   items: [
-    "Kecolongan telat nagih karena tanggal bayar tiap kamar beda?",
-    "Sungkan dan capek ngetik pesan tagihan satu-satu ke WA penghuni?",
-    "Bukti transfer tenggelam di chat WA atau kuitansi kertas hilang?",
-    "Kamar penuh terus, tapi uang sewanya habis kecampur belanja harian?",
-    "Uang servis keran, sedot WC, atau beli token umum sering lupa dicatat?",
+    [
+      { text: "Sering " },
+      { text: "kecolongan telat nagih", highlight: true },
+      { text: " karena tanggal bayar tiap kamar beda?" },
+    ],
+    [
+      { text: "Sungkan dan capek", highlight: true },
+      { text: " ngetik pesan tagihan satu-satu ke WA penghuni?" },
+    ],
+    [
+      { text: "Bukti transfer tenggelam", highlight: true },
+      { text: " di chat WA atau " },
+      { text: "kuitansi kertas hilang", highlight: true },
+      { text: "?" },
+    ],
+    [
+      { text: "Kamar penuh terus, tapi " },
+      { text: "uang sewa habis kecampur", highlight: true },
+      { text: " belanja harian?" },
+    ],
+    [
+      { text: "Biaya servis keran, perbaikan kamar, atau listrik umum " },
+      { text: "sering lupa dicatat", highlight: true },
+      { text: "?" },
+    ],
   ],
   closing:
     "Kalau dua saja sering kejadian di kos Anda, cara catatnya yang perlu dirapikan.",
 };
 
 export const SOLUTIONS_SECTION = {
-  heading: "Semua catatan sewa dan kas kos tertata di HP.",
-  description:
-    "BantuKos adalah catatan manajemen kos online yang langsung Anda buka dari HP, tanpa komputer dan tanpa ribet belajar akuntansi.",
-  differentiatorsTitle: "Dua hal yang bikin BantuKos beda:",
+  heading:
+    "BantuKos membantu Anda menata semua catatan sewa dan kas kos langsung dari HP.",
   differentiators: [
     {
       title: "Mengikuti aturan kos Anda",
       detail:
-        "Mau pakai token sendiri, listrik masuk sewa, atau catat meteran, tinggal aktifkan yang Anda perlu.",
+        "Pas untuk kos listrik token mandiri maupun listrik masuk harga sewa, tinggal pakai sesuai aturan kos Anda.",
     },
     {
-      title: "Tagihan keluar dari nomor WA Anda sendiri",
+      title: "Tagihan dari nomor WA Anda sendiri",
       detail:
-        "Penghuni menerima pesan sopan beserta kuitansi rapi langsung dari nomor WA pribadi Anda.",
+        "Pesan sopan dan kuitansi rapi terkirim langsung dari WA pribadi Anda.",
     },
   ],
 };
 
-export const BENEFITS_SECTION = {
+export const BENEFITS_SECTION: {
+  heading: string;
+  items: {
+    number: number;
+    title: string;
+    segments: HighlightSegment[];
+  }[];
+} = {
   heading: "Ini yang langsung beres pas pakai BantuKos:",
   items: [
     {
       number: 1,
       title: "Jatuh tempo langsung kelihatan",
-      detail:
-        "Buka HP, langsung kelihatan warna kamar yang jatuh tempo hari ini dan yang sudah lunas.",
+      segments: [
+        { text: "Cek warna kamar jatuh tempo hari ini dan yang lunas. " },
+        { text: "Tidak ada lagi uang sewa terlewat.", highlight: true },
+      ],
     },
     {
       number: 2,
       title: "Nagih sopan cukup 1 klik",
-      detail:
-        "Pesan tagihan lengkap sudah tersusun di WA pribadi Anda, tinggal tekan kirim.",
+      segments: [
+        { text: "Pesan tagihan lengkap siap di WA pribadi Anda, " },
+        { text: "tinggal kirim tanpa rasa sungkan.", highlight: true },
+      ],
     },
     {
       number: 3,
-      title: "Kuitansi rapi atas nama kos Anda",
-      detail:
-        "Sekali catat bayar, kuitansi langsung jadi. Riwayat bayar bulan lalu ketemu sekejap.",
+      title: "Kuitansi rapi atas nama kos",
+      segments: [
+        { text: "Sekali catat bayar, kuitansi langsung jadi dan " },
+        { text: "riwayat tersimpan aman selamanya.", highlight: true },
+      ],
     },
     {
       number: 4,
       title: "Kas kos pisah dari uang pribadi",
-      detail:
-        "Uang sewa dan biaya servis tercatat khusus, sisa untung bersih langsung terbaca.",
+      segments: [
+        { text: "Uang sewa dan biaya servis tercatat khusus, " },
+        { text: "untung bersih tiap bulan akhirnya terasa.", highlight: true },
+      ],
     },
     {
       number: 5,
-      title: "Bisa dicek dari mana saja",
-      detail:
-        "Lagi di luar kota atau santai di rumah, cek kamar kosong dan yang sudah bayar tinggal buka HP.",
+      title: "Satu akun untuk seluruh kamar",
+      segments: [
+        { text: "Punya 4 maupun 35 kamar sekaligus, " },
+        { text: "biayanya tetap sama tanpa takut membengkak.", highlight: true },
+      ],
     },
     {
       number: 6,
-      title: "Tanpa biaya tambahan per kamar",
-      detail:
-        "Punya 4 atau 35 kamar sekaligus, biayanya tetap sama selama masa paket aktif.",
-    },
-    {
-      number: 7,
       title: "Dibantu tim kami lewat WA",
-      detail:
-        "Bingung masukin data kamar pertama kali? Chat tim kami lewat WA sampai beres.",
+      segments: [
+        { text: "Bingung saat isi data kamar pertama kali? " },
+        { text: "Tim kami siap pandu sampai benar-benar bisa.", highlight: true },
+      ],
     },
   ],
 };
 
 export const SOCIAL_PROOF_SECTION = {
   heading: "Seperti ini hasil yang nanti keluar di HP Anda:",
-  intro:
-    "Ini tiga hasil kerja yang langsung jadi di HP setiap kali Anda mencatat sewa dan kas kos:",
   items: [
     {
       id: "kuitansi",
       title: "Kuitansi Resmi Atas Nama Kos Anda",
-      caption: "Langsung jadi dan siap kirim ke penghuni begitu pembayaran dicatat.",
+      caption: "Langsung jadi dan siap kirim begitu pembayaran dicatat.",
     },
     {
       id: "whatsapp",
       title: "Pesan Tagihan Lewat WA Pribadi",
-      caption: "Teks tagihan sopan sudah terisi otomatis di WhatsApp Anda sendiri.",
+      caption: "Teks tagihan sopan terisi otomatis di WhatsApp Anda sendiri.",
     },
     {
       id: "kas",
@@ -152,31 +195,28 @@ export const SOCIAL_PROOF_SECTION = {
 
 export const BONUSES_SECTION = {
   heading: "Plus, 3 Panduan Urus Penghuni Siap Pakai (Senilai Rp175.000)",
-  intro: "Gratis langsung bisa Anda unduh untuk pilihan Paket 6 Bulan dan Paket 1 Tahun:",
+  intro: "Gratis untuk Paket 6 Bulan dan Paket 1 Tahun:",
   items: [
     {
       slug: "checklist-serah-terima-kamar",
       number: 1,
       title: "Checklist Serah Terima Kamar Anti Debat Deposit",
       valueLabel: "Senilai Rp65.000",
-      description:
-        "Daftar cek kunci, kasur, AC, sampai keran saat masuk. Pegangan jelas sebelum balikkan deposit.",
+      description: "Daftar cek kondisi kamar sebagai pegangan sebelum balikkan deposit.",
     },
     {
       slug: "tata-tertib-perjanjian-kos",
       number: 2,
       title: "Draf Tata Tertib dan Perjanjian Sewa Kos 1 Halaman",
       valueLabel: "Senilai Rp60.000",
-      description:
-        "Aturan tamu, menginap, info pindah, dan deposit yang tegas tapi enak dibaca. Tinggal cetak.",
+      description: "Aturan tamu, info pindah, dan deposit siap cetak.",
     },
     {
       slug: "panduan-cas-elektronik-penyesuaian-sewa",
       number: 3,
       title: "Panduan Hitung Cas Elektronik dan Penyesuaian Tarif Sewa",
       valueLabel: "Senilai Rp50.000",
-      description:
-        "Patokan wajar cas kulkas dan penanak nasi plus contoh chat sopan saat naikkan tarif tahunan.",
+      description: "Patokan cas kulkas atau penanak nasi plus contoh chat naikkan tarif.",
     },
   ],
 };
@@ -188,11 +228,11 @@ export function getPricingPlans(promoActive: boolean): PricingPlan[] {
       name: "Paket 1 Bulan",
       durationLabel: "1 bulan",
       price: 35000,
-      monthlyEquivalent: "Rp35.000 per bulan",
-      summary: "Cocok untuk coba pakai per bulan untuk seluruh kamar kos Anda.",
+      monthlyEquivalent: "Rp35.000 / bulan",
+      summary: "Coba per bulan untuk seluruh kamar kos Anda.",
       includesBonus: false,
       isFeatured: false,
-      buttonLabel: "Pilih Paket 1 Bulan",
+      buttonLabel: "Pilih Paket 1 Bulan Sekarang",
     },
     {
       id: "semiannual",
@@ -200,10 +240,10 @@ export function getPricingPlans(promoActive: boolean): PricingPlan[] {
       durationLabel: "6 bulan",
       price: 165000,
       monthlyEquivalent: "Setara Rp27.500/bln",
-      summary: "Lebih hemat dari bulanan + gratis 3 panduan urus penghuni.",
+      summary: "Lebih hemat + gratis 3 panduan urus penghuni.",
       includesBonus: true,
       isFeatured: false,
-      buttonLabel: "Pilih Paket 6 Bulan",
+      buttonLabel: "Pilih Paket 6 Bulan Sekarang",
     },
     {
       id: "annual",
@@ -214,52 +254,65 @@ export function getPricingPlans(promoActive: boolean): PricingPlan[] {
       monthlyEquivalent: promoActive
         ? "Cuma Rp20 ribuan/bln (kurang dari Rp700/hari)"
         : "Setara Rp24.900/bln",
-      summary:
-        "Paling hemat dibanding bayar bulanan Rp35rb + langsung dapat 3 panduan urus penghuni.",
+      summary: "Paling hemat + gratis 3 panduan urus penghuni.",
       includesBonus: true,
       isFeatured: true,
       buttonLabel: promoActive
-        ? "Ambil Paket 1 Tahun (Rp249.000)"
-        : "Pilih Paket 1 Tahun (Rp299.000)",
+        ? "Ambil Paket 1 Tahun Sekarang"
+        : "Pilih Paket 1 Tahun Sekarang",
     },
   ];
 }
 
-export const GUARANTEE_COPY = {
+export const GUARANTEE_COPY: {
+  title: string;
+  points: HighlightSegment[][];
+} = {
   title: "Garansi 7 Hari Coba Tanpa Risiko",
-  body: "Pakai langsung untuk kelola kos Anda. Kalau dalam 7 hari dirasa belum membantu, kabari lewat WA dan uang kami kembalikan utuh 100%.",
+  points: [
+    [
+      { text: "Coba langsung masukkan data kamar dan tagih penghuni selama " },
+      { text: "7 hari penuh", highlight: true },
+      { text: "." },
+    ],
+    [
+      { text: "Kalau dirasa belum membantu, cukup kabari lewat WA dan " },
+      { text: "uang kembali utuh 100%", highlight: true },
+      { text: "." },
+    ],
+    [
+      { text: "Tanpa potong saldo otomatis", highlight: true },
+      { text: " setelah masa paket selesai, keputusan lanjut sepenuhnya di tangan Anda." },
+    ],
+  ],
 };
 
 export const DELIVERABLES_RECAP = [
-  "Akses penuh BantuKos semua kamar tanpa batas pintu",
-  "Pengingat jatuh tempo, tagih 1-klik WA pribadi, kuitansi rapi, & kas terpisah",
-  "Gratis 3 panduan urus kos senilai Rp175.000 (Paket 6 Bulan & 1 Tahun)",
-  "Pendampingan awal lewat WhatsApp sampai siap pakai",
+  "Akses penuh BantuKos untuk seluruh kamar kos Anda",
+  "Jatuh tempo, tagih WA 1 klik, kuitansi rapi, & kas terpisah",
+  "Gratis 3 panduan urus kos (Paket 6 Bulan & 1 Tahun)",
+  "Pendampingan awal lewat WA sampai siap pakai",
 ];
 
 export const FAQ_ITEMS = [
   {
     q: "1. Saya kurang paham HP, apakah sulit pakainya?",
-    a: "Tampilannya simpel seperti catatan biasa. Setelah bayar Anda langsung diarahkan masuk, lalu selanjutnya tinggal login pakai Nomor WA dan 6 angka PIN pilihan Anda (mirip PIN ATM). Tim kami juga siap pandu lewat WA.",
+    a: "Simpel seperti catatan biasa. Login pakai Nomor WA dan 6 angka PIN, dan tim kami siap pandu lewat WA.",
   },
   {
-    q: "2. Kos saya pakai token listrik sendiri, tetap terpakai?",
-    a: "Tetap terpakai. Kolom hitung meteran bisa Anda matikan, jadi layar cuma menampilkan jadwal bayar, tagih WA, kuitansi, dan kas kos.",
+    q: "2. Kos saya pakai listrik token mandiri atau listrik masuk sewa, tetap cocok?",
+    a: "Cocok sekali. BantuKos memang dirancang untuk kos listrik token mandiri maupun listrik masuk harga sewa, langsung fokus ke jadwal bayar, tagih WA, kuitansi, dan kas kos.",
   },
   {
-    q: "3. Kirim tagihan WA pakai nomor siapa?",
-    a: "Pakai nomor WA pribadi Anda sendiri. Penghuni langsung kenal itu pesan resmi dari Anda.",
+    q: "3. Kalau ganti HP atau HP rusak, catatannya hilang?",
+    a: "Aman. Masuk lagi di HP baru pakai Nomor WA dan PIN 6 angka Anda, semua catatan langsung muncul lagi.",
   },
   {
-    q: "4. Kalau ganti HP atau HP rusak, catatannya hilang?",
-    a: "Aman. Masuk lagi di HP baru pakai Nomor WA dan PIN 6 angka Anda (atau tautan masuk di email), semua catatan langsung muncul lagi.",
+    q: "4. Lewat masa paket nanti saldo kepotong otomatis?",
+    a: "Tidak ada potong saldo otomatis. Kami kirim pengingat sebelum habis, keputusan lanjut sepenuhnya di tangan Anda.",
   },
   {
-    q: "5. Lewat masa paket nanti saldo kepotong otomatis?",
-    a: "Tidak ada potong saldo otomatis sama sekali. Kami kirim pengingat sebelum habis, keputusan lanjut sepenuhnya di tangan Anda.",
-  },
-  {
-    q: "6. Garansi 7 hari uang kembali benar-benar gampang?",
+    q: "5. Garansi 7 hari uang kembali benar-benar gampang?",
     a: "Benar. Coba 7 hari penuh; kalau dirasa tidak cocok, chat kami lewat WA dan dana kami kembalikan utuh 100%.",
   },
 ];

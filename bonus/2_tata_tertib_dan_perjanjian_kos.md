@@ -8,7 +8,7 @@ Dokumen ini disusun agar seluruh penghuni merasa aman, nyaman, dan saling mengho
 * **Alamat Kos:** `[Isi Alamat Lengkap Kos Anda]`
 * **Nama Penghuni / Kamar:** `................................` / Kamar No. `...`
 * **Biaya Sewa Kamar:** `Rp ....................` per bulan *(dibayar setiap tanggal `...`)*
-* **Sistem Listrik:** `[Pilih: Token Mandiri / Sudah Termasuk Sewa / Hitung Meteran]`
+* **Sistem Listrik:** `[Pilih: Listrik Token (Token Mandiri) / Listrik Masuk Harga Sewa]`
 
 ---
 

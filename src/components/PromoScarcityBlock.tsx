@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import type { PromoStatus } from "@/lib/promo-store";
 
 interface Props {
@@ -56,35 +57,37 @@ export function PromoScarcityBlock({ initialStatus, initialNowMs }: Props) {
   );
 
   return (
-    <div className="mt-5 rounded-xl border border-[#d7e2dc] bg-white p-4 sm:p-5">
+    <div className="rounded-xl border border-[#e3dfd6] bg-[#faf9f6] p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <span className="font-bold text-[#13221b]">
+        <span className="font-medium text-[#181614]">
           {status.promoActive
-            ? `Sisa kuota promo Rp249.000: ${status.remainingQuota} dari ${status.quotaLimit} pemilik kos`
+            ? `Sisa kuota promo: ${status.remainingQuota} dari ${status.quotaLimit} pemilik kos`
             : "Kuota promo gelombang awal Rp249.000 telah terpenuhi"}
         </span>
-        <span className="font-receipt-mono rounded bg-[#fef3c7] px-2 py-0.5 text-xs font-semibold text-[#92400e]">
+        <span className="font-receipt-mono rounded-md bg-[#efe7da] px-2.5 py-0.5 text-xs font-semibold text-[#78572d]">
           {status.paidAnnualPromoCount}/{status.quotaLimit} terisi
         </span>
       </div>
 
-      {/* Bar progres kuota nyata */}
-      <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[#f2f7f4]">
-        <div
-          className="h-full rounded-full bg-[#15803d] transition-all"
-          style={{ width: `${Math.max(5, usedPct)}%` }}
+      {/* Spring-animated real quota bar */}
+      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#e3dfd6]">
+        <motion.div
+          initial={{ width: "5%" }}
+          animate={{ width: `${Math.max(5, usedPct)}%` }}
+          transition={{ type: "spring", stiffness: 120, damping: 24 }}
+          className="h-full rounded-full bg-[#9a7648]"
         />
       </div>
 
-      {/* Timer tetap (fixed timestamp) */}
-      <div className="mt-4 border-t border-[#d7e2dc] pt-4">
-        <p className="text-xs font-medium text-[#475a51]">
+      {/* Fixed-timestamp countdown */}
+      <div className="mt-4 border-t border-[#e3dfd6] pt-4">
+        <p className="text-xs font-medium text-[#625c54]">
           {countdown.expired || !status.promoActive
             ? "Periode harga promo gelombang awal telah berakhir. Tarif kembali ke Rp299.000/tahun."
             : "Batas waktu gelombang promo Rp249.000:"}
         </p>
         {!countdown.expired && status.promoActive ? (
-          <div className="mt-2 grid grid-cols-4 gap-2 text-center">
+          <div className="mt-2.5 grid grid-cols-4 gap-2 text-center">
             {[
               { val: countdown.days, label: "Hari" },
               { val: countdown.hours, label: "Jam" },
@@ -93,12 +96,12 @@ export function PromoScarcityBlock({ initialStatus, initialNowMs }: Props) {
             ].map((unit) => (
               <div
                 key={unit.label}
-                className="rounded-lg border border-[#d7e2dc] bg-[#f2f7f4] py-2"
+                className="rounded-lg border border-[#e3dfd6] bg-white py-2.5"
               >
-                <div className="font-receipt-mono text-lg font-bold text-[#13221b]">
+                <div className="font-receipt-mono text-lg font-semibold text-[#181614] sm:text-xl">
                   {String(unit.val).padStart(2, "0")}
                 </div>
-                <div className="text-[11px] text-[#475a51]">{unit.label}</div>
+                <div className="text-[11px] font-medium text-[#625c54]">{unit.label}</div>
               </div>
             ))}
           </div>

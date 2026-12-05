@@ -1,12 +1,12 @@
 # Panduan Hitung Cas Elektronik & Penyesuaian Tarif Sewa Kos
 
-Banyak pemilik kos tipe listrik gabung sewa (*all-in*) merugi diam-diam karena penghuni menambah kulkas, dispenser, atau komputer tanpa biaya tambahan, sementara di sisi lain pemilik kos sering merasa sungkan saat hendak menaikkan tarif tahunan. Panduan singkat ini membantu Anda menghitung patokan yang adil sekaligus menyampaikannya dengan bahasa yang tetap menjaga hubungan baik dengan penghuni.
+Banyak pemilik kos tipe listrik masuk harga sewa merugi diam-diam karena penghuni menambah kulkas, dispenser, atau komputer tanpa biaya tambahan, sementara di sisi lain pemilik kos sering merasa sungkan saat hendak menaikkan tarif tahunan. Panduan singkat ini membantu Anda menghitung patokan yang adil sekaligus menyampaikannya dengan bahasa yang tetap menjaga hubungan baik dengan penghuni.
 
 ---
 
 ## Bagian A: Cara Menghitung Cas Elektronik Tambahan Secara Wajar
 
-Untuk kos dengan listrik masih menjadi satu dengan sewa (*all-in*), patokan sederhana menghitung beban listrik bulanan alat penghuni adalah:
+Untuk kos dengan sistem listrik masuk harga sewa, patokan sederhana menghitung beban listrik bulanan alat penghuni adalah:
 
 > **Perkiraan Biaya/Bulan = (Daya Alat dalam kWh) × (Jam Nyala per Hari × 30 Hari) × Tarif Listrik PLN per kWh**
 
