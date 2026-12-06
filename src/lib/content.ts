@@ -24,20 +24,27 @@ export const BRAND_NAME = "BantuKos";
 
 export const HEADLINE_VARIANTS: Record<
   VariantId,
-  { id: VariantId; label: string; headline: string; subheadline: string }
+  { id: VariantId; label: string; headline: HighlightSegment[]; subheadline: string }
 > = {
   a: {
     id: "a",
     label: "Varian A (Kekurangan + Kelebihan)",
-    headline:
-      "Masih Pusing Rekap Buku Kos Manual? Rapikan Tagihan & Kas Cukup Pakai HP.",
+    headline: [
+      { text: "Masih Pusing Rekap Buku Kos Manual? " },
+      { text: "Rapikan Tagihan & Kas", highlight: true },
+      { text: " Cukup Pakai HP" },
+    ],
     subheadline:
       "Temukan cara lebih tenang dan tertata mengelola kos Anda bersama BantuKos.",
   },
   b: {
     id: "b",
     label: "Varian B (Harapan + Kelebihan)",
-    headline: "Tagihan Beres, Untung Kos Jelas Cukup 1 Klik WA.",
+    headline: [
+      { text: "Tagihan Beres, " },
+      { text: "Untung Kos Jelas", highlight: true },
+      { text: " Cukup 1 Klik WA." },
+    ],
     subheadline:
       "Temukan cara lebih tenang dan tertata mengelola kos Anda bersama BantuKos.",
   },
@@ -57,12 +64,15 @@ export const VIDEO_SECTION = {
 };
 
 export const PROBLEMS_SECTION: {
-  heading: string;
+  heading: HighlightSegment[];
   items: HighlightSegment[][];
   closing: string;
 } = {
-  heading:
-    "Masih sering ngalamin masalah seperti bapak di awal video tadi di kos Anda?",
+  heading: [
+    { text: "Masih sering ngalamin " },
+    { text: "masalah", highlight: true },
+    { text: " seperti bapak di awal video?" },
+  ],
   items: [
     [
       { text: "Sering " },
@@ -94,9 +104,14 @@ export const PROBLEMS_SECTION: {
     "Kalau dua saja sering kejadian di kos Anda, cara catatnya yang perlu dirapikan.",
 };
 
-export const SOLUTIONS_SECTION = {
-  heading:
-    "BantuKos membantu Anda menata semua catatan sewa dan kas kos langsung dari HP.",
+export const SOLUTIONS_SECTION: {
+  heading: HighlightSegment[];
+  differentiators: { title: string; detail: string }[];
+} = {
+  heading: [
+    { text: "BantuKos", highlight: true },
+    { text: " membantu Anda menata semua catatan sewa dan kas kos langsung dari HP." },
+  ],
   differentiators: [
     {
       title: "Mengikuti aturan kos Anda",
@@ -112,14 +127,18 @@ export const SOLUTIONS_SECTION = {
 };
 
 export const BENEFITS_SECTION: {
-  heading: string;
+  heading: HighlightSegment[];
   items: {
     number: number;
     title: string;
     segments: HighlightSegment[];
   }[];
 } = {
-  heading: "Ini yang langsung beres pas pakai BantuKos:",
+  heading: [
+    { text: "Ini yang " },
+    { text: "langsung beres", highlight: true },
+    { text: " pas pakai BantuKos:" },
+  ],
   items: [
     {
       number: 1,
@@ -172,8 +191,15 @@ export const BENEFITS_SECTION: {
   ],
 };
 
-export const SOCIAL_PROOF_SECTION = {
-  heading: "Seperti ini hasil yang nanti keluar di HP Anda:",
+export const SOCIAL_PROOF_SECTION: {
+  heading: HighlightSegment[];
+  items: { id: string; title: string; caption: string }[];
+} = {
+  heading: [
+    { text: "Seperti ini hasil yang nanti keluar " },
+    { text: "di HP Anda", highlight: true },
+    { text: ":" },
+  ],
   items: [
     {
       id: "kuitansi",
@@ -193,8 +219,22 @@ export const SOCIAL_PROOF_SECTION = {
   ],
 };
 
-export const BONUSES_SECTION = {
-  heading: "Plus, 3 Panduan Urus Penghuni Siap Pakai (Senilai Rp175.000)",
+export const BONUSES_SECTION: {
+  heading: HighlightSegment[];
+  intro: string;
+  items: {
+    slug: string;
+    number: number;
+    title: string;
+    valueLabel: string;
+    description: string;
+  }[];
+} = {
+  heading: [
+    { text: "Plus, " },
+    { text: "3 Panduan Urus Penghuni", highlight: true },
+    { text: " Siap Pakai (Senilai Rp175.000)" },
+  ],
   intro: "Gratis untuk Paket 6 Bulan dan Paket 1 Tahun:",
   items: [
     {

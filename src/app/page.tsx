@@ -14,15 +14,10 @@ export default async function HomePage({ searchParams }: PageProps) {
   const params = await searchParams;
   const variant: VariantId = params.v === "b" ? "b" : "a";
   const initialPromoStatus = getPromoStatus();
-  const whatsappCs = process.env.NEXT_PUBLIC_WHATSAPP_CS || "6281234567890";
+  const whatsappCs = process.env.NEXT_PUBLIC_WHATSAPP_CS || "6285748223770";
 
   const finalVideoPath = path.join(process.cwd(), "public", "video", "finalVideoHero.mp4");
-  const fallbackVideoPath = path.join(process.cwd(), "public", "video", "bantukos-demo.mp4");
-  const demoVideoSrc = fs.existsSync(finalVideoPath)
-    ? "/video/finalVideoHero.mp4"
-    : fs.existsSync(fallbackVideoPath)
-      ? "/video/bantukos-demo.mp4"
-      : null;
+  const demoVideoSrc = fs.existsSync(finalVideoPath) ? "/video/finalVideoHero.mp4" : null;
 
   const serverNowMs = Date.now();
 

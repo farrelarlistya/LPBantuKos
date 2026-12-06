@@ -8,7 +8,7 @@ interface PageProps {
 
 export default async function MasukPage({ searchParams }: PageProps) {
   const params = await searchParams;
-  const whatsappCs = process.env.NEXT_PUBLIC_WHATSAPP_CS || "6281234567890";
+  const whatsappCs = process.env.NEXT_PUBLIC_WHATSAPP_CS || "6285748223770";
 
   return (
     <main className="mx-auto max-w-[480px] px-4 py-10 sm:py-16">

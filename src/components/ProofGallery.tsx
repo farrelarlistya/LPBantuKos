@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { SOCIAL_PROOF_SECTION } from "@/lib/content";
+import { StaggerGroup, StaggerItem } from "./MotionPrimitives";
 import {
   ProofCashflowVector,
   ProofReceiptVector,
@@ -40,34 +41,33 @@ export function ProofGallery() {
 
   return (
     <>
-      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+      <StaggerGroup className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
         {SOCIAL_PROOF_SECTION.items.map((item) => (
-          <article
-            key={item.id}
-            className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#e3dfd6] bg-white transition-colors hover:border-[#b9b0a1]"
-          >
-            <div className="border-b border-[#e3dfd6] bg-[#f2efe9] p-4 sm:p-5">
-              <div className="transition-transform duration-300 group-hover:-translate-y-0.5">
-                {renderArtwork(item.id)}
+          <StaggerItem key={item.id} className="h-full">
+            <article className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#e3dfd6] bg-white shadow-[0_4px_16px_-8px_rgba(20,18,16,0.08)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#a8520b]/50 hover:shadow-[0_22px_38px_-16px_rgba(20,18,16,0.18)]">
+              <div className="border-b border-[#e3dfd6] bg-[#f2efe9] p-4 sm:p-5">
+                <div className="transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-[1.02]">
+                  {renderArtwork(item.id)}
+                </div>
               </div>
-            </div>
 
-            <div className="flex items-center justify-between gap-3 px-5 py-4">
-              <h3 className="font-display text-[16px] font-medium leading-snug text-[#181614]">
-                {item.title}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setZoomId(item.id)}
-                aria-label={`Perbesar ${item.title}`}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#e3dfd6] bg-[#faf9f6] text-[#181614] transition-colors hover:bg-[#141210] hover:text-white"
-              >
-                <Maximize2 className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </article>
+              <div className="flex items-center justify-between gap-3 px-5 py-4">
+                <h3 className="font-display text-[16px] font-medium leading-snug text-[#181614] transition-colors duration-200 group-hover:text-[#a8520b]">
+                  {item.title}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setZoomId(item.id)}
+                  aria-label={`Perbesar ${item.title}`}
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#e3dfd6] bg-[#faf9f6] text-[#181614] transition-all duration-200 group-hover:border-[#141210] group-hover:bg-[#141210] group-hover:text-white"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </article>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGroup>
 
       <AnimatePresence>
         {zoomedItem ? (

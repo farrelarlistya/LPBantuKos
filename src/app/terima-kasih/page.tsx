@@ -12,7 +12,7 @@ export default async function TerimaKasihPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const orderId = params.order || "";
   const isSimulation = params.simulasi === "1";
-  const whatsappCs = process.env.NEXT_PUBLIC_WHATSAPP_CS || "6281234567890";
+  const whatsappCs = process.env.NEXT_PUBLIC_WHATSAPP_CS || "6285748223770";
 
   const { order, account } = orderId ? getOrder(orderId) : { order: null, account: null };
 

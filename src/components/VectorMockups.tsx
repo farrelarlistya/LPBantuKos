@@ -5,15 +5,15 @@ import { Send } from "lucide-react";
 
 export function SolutionPhoneVector() {
   return (
-    <figure className="relative overflow-hidden rounded-2xl border border-[#e3dfd6] bg-[#f2efe9] p-4 shadow-editorial sm:p-6">
+    <figure className="relative overflow-hidden rounded-2xl border border-[#e3dfd6] bg-[#f2efe9] p-4 shadow-[0_8px_24px_-12px_rgba(20,18,16,0.1)] sm:p-6">
       <div className="relative overflow-hidden rounded-xl border border-[#d8d1c5]">
-        <div className="relative aspect-[16/10] w-full overflow-hidden">
+        <div className="relative aspect-[4/3] w-full overflow-hidden">
           <Image
-            src="/images/kos-kamar-hangat.jpg"
-            alt="Kamar kos modern bernuansa hangat dengan lampu tidur dan nakas kayu"
+            src="/images/kos-kamar-asli.jpg"
+            alt="Kamar kos modern dengan kasur single, meja belajar kayu, dinding hijau, dan kunci pintu bernomor 07"
             fill
             sizes="(max-width: 1024px) 100vw, 540px"
-            className="object-cover"
+            className="object-cover object-[center_62%]"
           />
           <div
             aria-hidden="true"
@@ -22,7 +22,7 @@ export function SolutionPhoneVector() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto -mt-20 max-w-sm overflow-hidden rounded-xl border border-[#181614]/20 bg-white p-4 shadow-editorial-lg sm:-mt-24">
+      <div className="relative z-10 mx-auto -mt-20 max-w-sm overflow-hidden rounded-xl border border-[#181614]/20 bg-white p-4 shadow-[0_14px_32px_-14px_rgba(20,18,16,0.2)] sm:-mt-24">
         <div className="mb-3 flex items-center justify-between border-b border-[#e3dfd6] pb-2.5">
           <div>
             <p className="text-[11px] font-medium text-[#625c54]">BantuKos</p>

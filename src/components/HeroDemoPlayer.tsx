@@ -14,7 +14,7 @@ export function HeroDemoPlayer({
 }: HeroDemoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const resolvedVideoSrc =
-    demoVideoSrc || (hasDemoVideo ? "/video/bantukos-demo.mp4" : null);
+    demoVideoSrc || (hasDemoVideo ? "/video/finalVideoHero.mp4" : null);
 
   const [muted, setMuted] = useState(true);
 
